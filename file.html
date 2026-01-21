@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Panda Valentine 🐼💛</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #fff8cc, #f2fff2);
+      font-family: "Comic Sans MS", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* 🌿 Bamboo */
+    .bamboo {
+      position: absolute;
+      bottom: -150px;
+      width: 40px;
+      height: 200px;
+      background: linear-gradient(#81c784, #4caf50);
+      border-radius: 10px;
+      opacity: 0.7;
+      animation: floatUp 12s linear infinite, sway 3s ease-in-out infinite alternate;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bamboo::before,
+    .bamboo::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 6px;
+      background: #66bb6a;
+    }
+    .bamboo::before { top: 40px; }
+    .bamboo::after { top: 100px; }
+
+    /* 🌼 Daffodils */
+    .daffodil {
+      position: absolute;
+      bottom: 0;
+      width: 8px;
+      height: 120px;
+      background: #4caf50;
+      animation: grow 6s ease-out infinite;
+      transform-origin: bottom;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .daffodil::before {
+      content: "";
+      position: absolute;
+      top: -25px;
+      left: -14px;
+      width: 36px;
+      height: 36px;
+      background: radial-gradient(circle, #ffb300 30%, #ffd54f 60%);
+      border-radius: 50%;
+    }
+    .daffodil::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: -4px;
+      width: 16px;
+      height: 16px;
+      background: #ffeb3b;
+      border-radius: 50%;
+    }
+
+    /* 🐼 Background CSS Pandas */
+    .bg-panda {
+      position: absolute;
+      bottom: -120px;
+      width: 90px;
+      height: 90px;
+      background: white;
+      border-radius: 50%;
+      animation: floatUp 14s linear infinite, sway 4s ease-in-out infinite alternate;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .ear {
+      position: absolute;
+      top: -10px;
+      width: 28px;
+      height: 28px;
+      background: black;
+      border-radius: 50%;
+    }
+    .ear.left { left: 5px; }
+    .ear.right { right: 5px; }
+    .eye {
+      position: absolute;
+      top: 32px;
+      width: 22px;
+      height: 26px;
+      background: black;
+      border-radius: 50%;
+    }
+    .eye.left { left: 18px; transform: rotate(-20deg); }
+    .eye.right { right: 18px; transform: rotate(20deg); }
+    .eye::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 7px;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+    }
+    .nose {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 8px;
+      background: black;
+      border-radius: 50%;
+    }
+    .mouth {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      width: 16px;
+      height: 8px;
+      border-bottom: 3px solid black;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* 🌸 Cherry Blossom Petals */
+    .petal {
+      position: fixed;
+      top: -40px;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle at 30% 30%, #fff, #f8bbd0);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(45deg);
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) translateX(60px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes floatUp { to { transform: translateY(-130vh); } }
+    @keyframes sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+    @keyframes grow { 0% { scaleY:0 } 60% { scaleY:1 } 100% { scaleY:1 rotate(2deg); } }
+
+    .card {
+      background: #fffde7;
+      padding: 25px;
+      border-radius: 22px;
+      box-shadow: 0 6px 20px rgba(255, 215, 64, 0.5);
+      text-align: center;
+      width: 340px;
+      height: 430px;
+      border: 3px solid #ffe082;
+      position: relative;
+      z-index: 5;
+    }
+
+    h1 { color: #f9a825; font-size: 24px; }
+    img.main-panda { width: 180px; }
+    button {
+      font-size: 18px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    #yes { background: linear-gradient(135deg, #ffd54f, #ffb300); color: #5d4037; font-weight: bold; margin-top: 10px; }
+    #no { background-color: #e0e0e0; position: absolute; left: 110px; top: 310px; }
+    #message { margin-top: 15px; font-size: 18px; color: #f57f17; }
+  </style>
+</head>
+<body>
+
+  <!-- Bamboo -->
+  <div class="bamboo" style="left:5%;"></div>
+  <div class="bamboo" style="left:25%; animation-delay:2s;"></div>
+  <div class="bamboo" style="left:45%; animation-delay:4s;"></div>
+  <div class="bamboo" style="left:65%; animation-delay:1s;"></div>
+  <div class="bamboo" style="left:85%; animation-delay:3s;"></div>
+
+  <!-- Daffodils -->
+  <div class="daffodil" style="left:10%;"></div>
+  <div class="daffodil" style="left:30%; animation-delay:1s;"></div>
+  <div class="daffodil" style="left:50%; animation-delay:2s;"></div>
+  <div class="daffodil" style="left:70%; animation-delay:1.5s;"></div>
+
+  <!-- Background Pandas -->
+  <div class="bg-panda" style="left:12%; animation-delay:1s;">
+    <div class="ear left"></div><div class="ear right"></div>
+    <div class="eye left"></div><div class="eye right"></div>
+    <div class="nose"></div><div class="mouth"></div>
+  </div>
+  <div class="bg-panda" style="left:35%; animation-delay:4s;">
+    <div class="ear left"></div><div class="ear right"></div>
+    <div class="eye left"></div><div class="eye right"></div>
+    <div class="nose"></div><div class="mouth"></div>
+  </div>
+  <div class="bg-panda" style="left:60%; animation-delay:2s;">
+    <div class="ear left"></div><div class="ear right"></div>
+    <div class="eye left"></div><div class="eye right"></div>
+    <div class="nose"></div><div class="mouth"></div>
+  </div>
+  <div class="bg-panda" style="left:80%; animation-delay:5s;">
+    <div class="ear left"></div><div class="ear right"></div>
+    <div class="eye left"></div><div class="eye right"></div>
+    <div class="nose"></div><div class="mouth"></div>
+  </div>
+
+  <div class="card">
+    <img id="panda" class="main-panda"
+      src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Grosser_Panda.JPG">
+
+    <h1>Will you perchance maybe want to be my Valentines date 👀?</h1>
+
+    <button id="yes" onclick="yesClicked()">Yes 💕</button>
+    <button id="no" onclick="noClicked()">No 🙈</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const panda = document.getElementById("panda");
+    const card = document.querySelector(".card");
+
+    let yesScale = 1;
+
+    function moveNoButton() {
+      if (noButton.style.display === "none") return;
+      const maxX = card.clientWidth - noButton.offsetWidth;
+      const maxY = card.clientHeight - noButton.offsetHeight - 40;
+      noButton.style.left = Math.random() * maxX + "px";
+      noButton.style.top = Math.random() * maxY + 40 + "px";
+    }
+    setInterval(moveNoButton, 900);
+
+    function noClicked() {
+      yesScale += 0.25;
+      yesButton.style.transform = `scale(${yesScale})`;
+      moveNoButton();
+      if (yesScale >= 3) {
+        noButton.style.display = "none";
+        document.getElementById("message").innerHTML =
+          "There is only one choice now 😏💛";
+      }
+    }
+
+    // 🌸 Cherry blossom petals generator
+    function startPetals() {
+      setInterval(() => {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.style.left = Math.random() * window.innerWidth + "px";
+        petal.style.animationDuration = 5 + Math.random() * 4 + "s";
+        document.body.appendChild(petal);
+        setTimeout(() => { petal.remove(); }, 9000);
+      }, 300);
+    }
+
+    function yesClicked() {
+      panda.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDVwbmdscWNneWFyZDdid3Z6aHhtdmh2Yjlua2VscXkwZzZ1dm5raCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/IU5ApmC4e6wEw/giphy.gif";
+      yesButton.style.display = "none";
+      noButton.style.display = "none";
+      startPetals(); // start cherry blossoms
+      document.getElementById("message").innerHTML =
+        "YAY!!! 💛 yip yip hoorayyyyy 🌸🐼✨";
+    }
+  </script>
+
+</body>
+</html>
